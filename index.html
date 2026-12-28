@@ -71,11 +71,25 @@ article p{margin-top:12px}.when{color:var(--soft);font-size:16px;margin-top:6px}
 .chain b{display:block}
 .wing{background:var(--tint);padding:26px;margin:0}.wing svg{display:block;width:100%}
 .wing figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.clip{margin:0}.clip video{display:block;width:100%;aspect-ratio:16/9;background:#000}.clip figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 @media(max-width:760px){.lead,.pair{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="in">
   <h2>Projects</h2>
+
+  <article class="lead">
+    <figure class="clip">
+      <video controls muted playsinline preload="metadata" poster="insole-demo.jpg" src="insole-demo.mp4" aria-label="Silent demo: hands press on a sensor-covered insole while a foot map on a laptop changes color"></video>
+      <figcaption>Pressing the insole changes the foot map on the laptop. No sound.</figcaption>
+    </figure>
+    <div>
+      <h3>Pressure-sensing insole</h3>
+      <p class="when">Group project, biomedical circuits (BME 220), fall 2026</p>
+      <p>We covered a shoe insole with pressure sensors and wired them to a microcontroller. A laptop shows the readings live, as a color map of the foot and a graph over time.</p>
+      <p>In the demo, you can see each region change color as we press on it.</p>
+    </div>
+  </article>
 
   <article class="lead">
     <div>
