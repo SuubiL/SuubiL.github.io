@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suubi Lutu, biomedical engineering</title>
+<meta name="claude:search" content="Personal portfolio site for Suubi Lutu, a biomedical engineering student. Shows engineering projects, research, leadership, work and skills, with an interactive heart-signal filter at the top. Red and white, one scrolling page.">
+<meta name="description" content="Suubi Lutu is a biomedical engineering student at Washington University in St. Louis who builds sensors, circuits and aircraft parts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+/* Colours: change these to restyle the whole site. light-dark(light mode, dark mode) */
+:root{color-scheme:light dark;--red:light-dark(#b0102d,#7d0c20);--bg:light-dark(#fff,#1b1013);--ink:light-dark(#22151a,#f6ebed);--soft:light-dark(#65525a,#c9b3b9);--line:light-dark(#e6d9dc,#44303a);--green:light-dark(#006b57,#5fd0b4);--tint:light-dark(#fbecee,#2a171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:"Familjen Grotesk","Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:25px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{padding-block:clamp(52px,7vw,88px)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<!-- TOP OF PAGE -->
+<style>
+header{background:var(--red);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:14px}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:end;padding-block:clamp(32px,5vw,60px) 28px}
+h1{font-size:clamp(46px,8vw,92px);line-height:.95;letter-spacing:-.02em}
+.intro p{font-size:19px}
+#wave{display:block;width:100%;height:clamp(190px,30vh,280px)}
+.ctl{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;gap:8px 22px;align-items:center;padding-block:12px 34px}
+.ctl label{font-weight:700}
+.ctl output{font:700 26px/1 "Familjen Grotesk",sans-serif;min-width:7.4em;text-align:right;font-variant-numeric:tabular-nums}
+.ctl small{grid-column:1/-1;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:#fff;cursor:pointer}
+@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:1fr auto}.ctl input{grid-column:1/-1;grid-row:2}}
+</style>
+<header>
+  <div class="in">
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <div class="intro">
+      <h1>Suubi Lutu</h1>
+      <p>I’m a biomedical engineering student at Washington University in St. Louis. I build circuits that read the body and cut parts for competition aircraft. I’m looking for a summer 2027 internship.</p>
+    </div>
+  </div>
+  <svg id="wave" role="img" aria-label="A simulated pulse signal that gets cleaner as you raise the filter"></svg>
+  <div class="in ctl">
+    <label for="filter">Filter the noise</label>
+    <input id="filter" type="range" min="0" max="100" value="30">
+    <output id="bpm" for="filter"></output>
+    <small>This simulated pulse beats at 72 bpm. Until motion and noise are filtered out, the peak counter gets it wrong. That’s the problem I worked on in my heart rate monitor.</small>
+  </div>
+</header>
+
+<main>
+<!-- PROJECTS: copy an <article> block to add a new one -->
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;margin-top:36px;align-items:center}
+.lead+.lead{margin-top:64px}
+article p{margin-top:12px}.when{color:var(--soft);font-size:16px;margin-top:6px}
+.chain{list-style:none;margin:0;padding:26px;background:var(--tint)}
+.chain li{padding:0 0 20px 26px;border-left:3px solid var(--red);position:relative}
+.chain li:last-child{padding-bottom:0}
+.chain li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--red)}
+.chain b{display:block}
+.wing{background:var(--tint);padding:26px;margin:0}.wing svg{display:block;width:100%}
+.wing figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+@media(max-width:760px){.lead,.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects"><div class="in">
+  <h2>Projects</h2>
+
+  <article class="lead">
+    <div>
+      <h3>Wearable heart rate monitor</h3>
+      <p class="when">Self-directed, summer 2026</p>
+      <p>I designed and built a wearable that reads your pulse with light. I went through three versions of the analog filter circuit and tuned where the sensor sits, because movement swamps the signal.</p>
+      <p>The final version read within <strong>±4 bpm of a commercial pulse oximeter</strong>.</p>
+    </div>
+    <ol class="chain">
+      <li><b>Optical sensor</b>Light picks up blood volume changing with each beat</li>
+      <li><b>Analog filter</b>Custom circuit removes drift and high-frequency noise</li>
+      <li><b>Arduino</b>Finds the peaks in the cleaned signal</li>
+      <li><b>Heart rate</b>Time between peaks becomes beats per minute</li>
+    </ol>
+  </article>
+
+  <article class="lead">
+    <figure class="wing">
+      <svg viewBox="0 0 460 200" role="img" aria-label="Top view of a wing frame with the spar highlighted">
+        <g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 40H448V150L12 172Z"/><path d="M60 40V169M110 40V167M160 40V164M210 40V162M260 40V159M310 40V157M360 40V154M405 40V152"/></g>
+        <path d="M12 76H448V88H12Z" fill="var(--green)"/>
+        <g fill="currentColor" font-size="15" font-family="Atkinson Hyperlegible,Verdana,sans-serif"><text x="12" y="24">Leading edge</text><text x="448" y="24" text-anchor="end" fill="var(--green)" font-weight="700">Spar</text><path d="M430 30V74" stroke="var(--green)" stroke-width="2"/><text x="448" y="182" text-anchor="end">Ribs</text></g>
+      </svg>
+      <figcaption>Simplified wing frame, not a team drawing. The spar carries most of the bending load.</figcaption>
+    </figure>
+    <div>
+      <h3>Design Build Fly</h3>
+      <p class="when">Manufacturing subteam, August 2025 to present</p>
+      <p>I make parts for WashU’s competition aircraft. I laser cut balsa pieces, including wing spars, from AutoCAD files, then help assemble and finish the wing and tail sections.</p>
+      <p>I also compiled the safety documentation for our carbon-fiber layup work. I’m machine shop certified.</p>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article>
+      <h3>Contact-free vital signs</h3>
+      <p class="when">Undergraduate research assistant, SPAN Lab, January to November 2026</p>
+      <p>I ran 40 trials of a radio-frequency system that measures breathing and pulse without touching the person, and worked with the data in MATLAB and Python.</p>
+    </article>
+    <article>
+      <h3>Early treatment for Dupuytren’s contracture</h3>
+      <p class="when">Three-person design project, 2025</p>
+      <p>This hand condition slowly pulls the fingers closed. We compared five existing treatments, found a gap in early-stage care, and presented a poster proposing LARP6 inhibition as a way to address it.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<style>
+#experience{background:var(--tint)}
+dl{margin:32px 0 0}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 48px;padding-block:20px;border-top:1px solid var(--line)}
+dt b{font:600 21px/1.25 "Familjen Grotesk",sans-serif;display:block}dt span{color:var(--soft);font-size:16px}dd{margin:0;max-width:62ch}
+@media(max-width:700px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="in">
+  <h2>Leadership and work</h2>
+  <dl>
+    <div><dt><b>Treasurer, National Society of Black Engineers</b><span>WashU chapter, May 2026 to present</span></dt><dd>I manage a $14,000 annual budget and write and present the funding appeals that helped pay for five chapter events.</dd></div>
+    <div><dt><b>WashU Student Associate</b><span>August 2026 to present</span></dt><dd>I mentor 15 first-year students through the move to college and hold weekly drop-in hours.</dd></div>
+    <div><dt><b>Eagle Scout, Troop 81</b><span>Earned August 2026</span></dt><dd>I led a 15-member troop as Senior Patrol Leader. For my Eagle project I planned a financial literacy workshop in Burtonsville, Maryland, with United Bank, doing much of the planning from St. Louis.</dd></div>
+    <div><dt><b>Intramural soccer referee</b><span>WashU, August 2026 to present</span></dt><dd>I run games, make calls on the spot and calm things down when players disagree.</dd></div>
+    <div><dt><b>Medical assistant, Gastro Health</b><span>Fairfax, Virginia, summer 2025</span></dt><dd>I digitized and indexed more than 500 patient charts while protecting patient privacy.</dd></div>
+  </dl>
+</div></section>
+
+<!-- SKILLS -->
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:30px}.sk p{margin-top:8px}
+@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills"><div class="in">
+  <h2>Skills and education</h2>
+  <div class="sk">
+    <div><h3>Electronics and code</h3><p>Circuit design, analog filters, Arduino, MATLAB, Python</p></div>
+    <div><h3>Making things</h3><p>Machine shop certified, laser cutting, AutoCAD, airframe assembly</p></div>
+    <div><h3>Education</h3><p>B.S. in Biomedical Engineering, minors in Mechanical Engineering and Economics. Washington University in St. Louis, expected May 2029.</p></div>
+  </div>
+</div></section>
+</main>
+
+<!-- CONTACT -->
+<style>
+footer{background:var(--red);color:#fff;padding-block:clamp(48px,7vw,80px)}
+footer p{margin-top:14px}.mail{display:inline-block;font:700 clamp(26px,5vw,48px)/1.2 "Familjen Grotesk",sans-serif;margin-top:20px}
+</style>
+<footer id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <p>I’d like to hear about internships in medical devices, sensors and hardware.</p>
+  <a class="mail" href="mailto:lutu@wustl.edu">lutu@wustl.edu</a>
+  <p><a href="https://github.com/SuubiL">GitHub: SuubiL</a></p>
+</div></footer>
+
+<script>
+{ // Simulated pulse: 10 seconds at 72 bpm, plus slow drift (motion) and fast noise
+  const N=600,SEC=10,svg=document.getElementById('wave'),range=document.getElementById('filter'),out=document.getElementById('bpm');
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+  const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  const pulse=[],mess=[];
+  for(let i=0;i<N;i++){const t=i/N*SEC,p=t*1.2%1;pulse.push(g(p,.3,.08)+.35*g(p,.58,.09));mess.push(.55*Math.sin(t*1.7)+.3*Math.sin(t*3.1+1)+1.1*rnd())}
+  const draw=()=>{
+    const k=(1-range.value/100)**1.4,y=pulse.map((v,i)=>v+k*mess[i]);
+    const lo=Math.min(...y),hi=Math.max(...y),cut=lo+.6*(hi-lo);
+    const W=svg.clientWidth,H=svg.clientHeight,X=i=>i/(N-1)*W,Y=v=>H-22-(v-lo)/(hi-lo)*(H-50);
+    const peaks=[];for(let i=1;i<N-1;i++)if(y[i]>cut&&y[i]>y[i-1]&&y[i]>=y[i+1])peaks.push(i);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    svg.innerHTML=`<path d="M${y.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`+peaks.map(i=>`<circle cx="${X(i)}" cy="${Y(y[i])-11}" r="4" fill="#ffc9d1"/>`).join('');
+    out.textContent=`Reads ${peaks.length*60/SEC} bpm`;
+  };
+  range.addEventListener('input',draw);
+  const sizer=new ResizeObserver(draw);sizer.observe(svg);
+}
+</script>
+</body>
+</html>
