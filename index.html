@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Suubi Lutu, biomedical engineering</title>
-<meta name="claude:search" content="Personal portfolio site for Suubi Lutu, a biomedical engineering student. Shows engineering projects, research, leadership, work and skills, with an interactive heart-signal filter at the top. Red and white, one scrolling page.">
+<meta name="claude:search" content="Personal portfolio site for Suubi Lutu, a biomedical engineering student. Shows engineering projects, research, leadership, work and skills, with an interactive heart-signal filter at the top, a smart insole demo video and a foot map visitors can drag through one step. Red and white, one scrolling page.">
 <meta name="description" content="Suubi Lutu is a biomedical engineering student at Washington University in St. Louis who builds sensors, circuits and aircraft parts.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
@@ -62,7 +62,7 @@ input[type=range]{width:100%;height:44px;accent-color:#fff;cursor:pointer}
 <!-- PROJECTS: copy an <article> block to add a new one -->
 <style>
 .lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;margin-top:36px;align-items:center}
-.lead+.lead{margin-top:64px}
+.lead~.lead{margin-top:64px}
 article p{margin-top:12px}.when{color:var(--soft);font-size:16px;margin-top:6px}
 .chain{list-style:none;margin:0;padding:26px;background:var(--tint)}
 .chain li{padding:0 0 20px 26px;border-left:3px solid var(--red);position:relative}
@@ -71,9 +71,13 @@ article p{margin-top:12px}.when{color:var(--soft);font-size:16px;margin-top:6px}
 .chain b{display:block}
 .wing{background:var(--tint);padding:26px;margin:0}.wing svg{display:block;width:100%}
 .wing figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.step{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 56px;margin-top:36px;padding:32px;background:var(--tint);align-items:center}
+.foot{margin:0}.foot svg{display:block;width:100%;max-width:260px;margin:auto}
+.step input{accent-color:var(--red)}.step output{display:block;font:700 28px/1.2 "Familjen Grotesk",sans-serif}
+.step p{margin-top:10px}.step ul{margin:16px 0 0;padding-left:20px;max-width:64ch}.step li{margin-top:8px}
 .clip{margin:0}.clip video{display:block;width:100%;aspect-ratio:16/9;background:#000}.clip figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
-@media(max-width:760px){.lead,.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.step{padding:24px 18px}.lead,.step,.pair{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="in">
   <h2>Projects</h2>
@@ -84,12 +88,47 @@ article p{margin-top:12px}.when{color:var(--soft);font-size:16px;margin-top:6px}
       <figcaption>Pressing the insole changes the foot map on the laptop. No sound.</figcaption>
     </figure>
     <div>
-      <h3>Pressure-sensing insole</h3>
-      <p class="when">Group project, biomedical circuits (BME 220), fall 2026</p>
-      <p>We covered a shoe insole with pressure sensors and wired them to a microcontroller. A laptop shows the readings live, as a color map of the foot and a graph over time.</p>
-      <p>In the demo, you can see each region change color as we press on it.</p>
+      <h3>Smart insole</h3>
+      <p class="when">Group project, biomedical circuits (BME 2200), fall 2026</p>
+      <p>My team built an insole that shows how a foot loads the ground. Force sensors under the heel, midfoot, forefoot and big toe feed an Arduino Uno, which samples them 50 times a second.</p>
+      <p>A Python dashboard turns the readings into a live color map, estimates the phase of each step and records the data. It can also send a cue when someone practicing heel-first walking lands on the forefoot twice in a row.</p>
     </div>
   </article>
+
+  <div class="step">
+    <figure class="foot">
+      <svg id="foot" viewBox="30 10 240 410" role="img" aria-label="Foot map with five sensor zones, colored by force">
+        <g stroke="#fff" stroke-width="2">
+          <polygon points="120,244 202,319 201,323 204,365 183,395 147,407 108,395 87,361 90,307 108,256 108,254"/>
+          <polygon points="115,120 128,226 120,244 108,254 102,218 78,185 57,147 49,110"/>
+          <polygon points="178,189 208,81 237,122 255,172 240,223 237,228"/>
+          <polygon points="57,67 72,38 108,23 154,37 115,120 49,110 48,105"/>
+          <polygon points="128,226 178,189 237,228 210,277 202,319 120,244"/>
+          <polygon points="128,226 115,120 154,37 156,38 201,71 208,81 178,189"/>
+        </g>
+        <g fill="#1d1216" font-size="13" text-anchor="middle" font-family="Atkinson Hyperlegible,Verdana,sans-serif">
+          <text x="150" y="366">Heel</text>
+          <text x="81" y="160">Inner</text>
+          <text x="219" y="177">Outer</text>
+          <text x="101" y="81">Toe</text>
+          <text x="195" y="249">Midfoot</text>
+          <text x="156" y="144">No data</text>
+        </g>
+        <circle id="cop" r="7" fill="#fff" stroke="#1d1216" stroke-width="2.5"/>
+      </svg>
+    </figure>
+    <div>
+      <label for="walk"><b>Drag through one step</b></label>
+      <input id="walk" type="range" min="0" max="100" value="44">
+      <output id="phase" for="walk"></output>
+      <p>This uses the zone map from our dashboard with simulated readings. The white dot is the center of the signal, and it travels from heel to toe as you walk.</p>
+      <ul>
+        <li><b>Reading each sensor.</b> A 10 kΩ resistor turns the sensor’s changing resistance into a voltage the Arduino can measure.</li>
+        <li><b>Ignoring flicker.</b> A zone switches on at 15% load and off at 8%, and a new phase must hold for three readings.</li>
+        <li><b>Knowing the limits.</b> The map shows relative signal, not true pressure. The final version runs on five zones, so the sixth is gray.</li>
+      </ul>
+    </div>
+  </div>
 
   <article class="lead">
     <div>
@@ -201,6 +240,26 @@ footer p{margin-top:14px}.mail{display:inline-block;font:700 clamp(26px,5vw,48px
   };
   range.addEventListener('input',draw);
   const sizer=new ResizeObserver(draw);sizer.observe(svg);
+}
+
+{ // Foot map: same zones, colors and contact rules as the insole dashboard, with simulated loads
+  const at=[[.50,.81],[.27,.37],[.73,.41],[.29,.18],[.65,.58]];
+  const colors=[[230,242,253],[79,153,224],[44,188,170],[250,215,96],[242,139,65],[204,59,71]];
+  // [position in step, heel, inner, outer, toe, midfoot]
+  const keys=[[0,0,0,0,0,0],[20,.75,0,0,0,0],[44,.55,.65,.5,.17,.38],[72,0,.45,.25,.85,0],[100,0,0,0,0,0]];
+  const walk=document.getElementById('walk'),zones=document.querySelectorAll('#foot polygon'),dot=document.getElementById('cop'),phase=document.getElementById('phase');
+  const color=v=>{const l=5*Math.min(1,v/1023),i=Math.min(4,Math.floor(l));return `rgb(${colors[i].map((c,n)=>Math.round(c+(l-i)*(colors[i+1][n]-c)))})`};
+  const show=()=>{
+    const t=+walk.value,n=Math.max(1,keys.findIndex(k=>k[0]>=t)),a=keys[n-1],b=keys[n],f=(t-a[0])/(b[0]-a[0]);
+    const load=a.slice(1).map((v,i)=>v+f*(b[i+1]-v)),raw=load.map(v=>20+800*v);
+    raw.forEach((v,i)=>zones[i].setAttribute('fill',color(v)));zones[5].setAttribute('fill','#c9c3c5');
+    const sum=raw.reduce((x,y)=>x+y),on=Math.max(...raw)>=30;
+    dot.style.display=on?'':'none';
+    dot.setAttribute('cx',300*raw.reduce((x,v,i)=>x+v*at[i][0],0)/sum);dot.setAttribute('cy',420*raw.reduce((x,v,i)=>x+v*at[i][1],0)/sum);
+    const hit=load.map(v=>v>=.15),front=hit[1]||hit[2]||hit[3];
+    phase.textContent=hit[0]?(front||hit[4]?'Midstance':'Initial contact'):front?'Push-off':'Swing';
+  };
+  walk.addEventListener('input',show);show();
 }
 </script>
 </body>
